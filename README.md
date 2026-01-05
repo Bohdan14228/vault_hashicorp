@@ -11,6 +11,9 @@ To follow along with this tutorial, you'll need:
 
 **Become a Cloud and DevOps Engineer:**[ https://rslim087a.github.io/rayanslim](https://rslim087a.github.io/rayanslim)
 
+### Описание 
+Сначала мы поднимае Волт через докер композ, потом ставми оператор в неймспейс external-secrets который занимается подключение к волту, потом создаем сикрет vault-token в неймспейсе demo с паролем к волту который мы указали в docker-compose файле, далее в файле secret-store.yaml у нас идет подключение через сущность ClusterSecretStore, оператор в нейспейсе external-secrets сам опрашивает апи куба на его наличие, когда он появляется то идет подключение по адрусу который указана в файле secret-store.yaml и с сикретом который мы создали вручную vault-token. Далее например с external-secret-dev.yaml это по сути заявка на получение данных, в блоке ecretStoreRef: прописано name: vault-backend это название сикрета который указан в secret-store.yaml, через который мы достаем данных уже.
+
 ## Install ESO
 
 ```bash
